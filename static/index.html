@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Explainer</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <!-- CodeMirror (editor-like input with syntax highlighting) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+    <!-- highlight.js for output code highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/vs2015.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Code Explainer</h1>
+            <p>Paste your code below, and I'll explain it in simple terms!</p>
+        </header>
+
+        <div class="main">
+            <div class="left">
+                <div class="controls">
+                    <div class="form-group">
+                        <label for="language-select">Programming Language:</label>
+                        <select id="language-select">
+                            <option value="auto">🔍 Auto-detect</option>
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="typescript">TypeScript</option>
+                            <option value="java">Java</option>
+                            <option value="c/c++">C/C++</option>
+                            <option value="c#">C#</option>
+                            <option value="html">HTML</option>
+                            <option value="css">CSS</option>
+                            <option value="sql">SQL</option>
+                            <option value="php">PHP</option>
+                            <option value="bash">Bash</option>
+                            <option value="go">Go</option>
+                            <option value="rust">Rust</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="code-wrapper">
+                    <label for="code-input">Paste your code:</label>
+                    <div class="code-area">
+                        <div id="code-editor" style="height:100%; width:100%; border-radius:6px; overflow:hidden;"></div>
+                        <!-- fallback textarea (hidden) kept for non-JS or editor fallback -->
+                        <textarea id="code-input" style="display:none;">def hello():
+    print('Hello, World!')</textarea>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <label class="small">
+                        <input type="checkbox" id="mode-short"> 📝 Short explanation
+                    </label>
+                    <label class="small">
+                        <input type="checkbox" id="eli10"> 🧒 Explain like I'm 10
+                    </label>
+                    <button id="explain-btn" class="btn-primary">✨ Explain Code</button>
+                    <label class="small toggle-markdown">
+                        <input type="checkbox" id="show-markdown"> Show raw Markdown
+                    </label>
+                </div>
+            </div>
+
+            <div class="right">
+                <div id="output" class="output"></div>
+                <div id="error" class="error"></div>
+                <div id="loading" class="loading" style="display: none;">⏳ Analyzing your code...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- highlight.js (used for output code blocks) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <!-- Monaco Editor loader (VS Code-like editor) -->
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.39.0/min/vs/loader.js"></script>
+    <script>
+        // configure Monaco's AMD loader to use CDN
+        require.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.39.0/min/vs' } });
+        require(['vs/editor/editor.main'], function () {
+            // signal to the app that Monaco is ready
+            window.__monaco_ready = true;
+        });
+    </script>
+    <script src="/static/app.js"></script>
+    <!-- CodeMirror scripts (fallback) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/clike/clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/sql/sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/php/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/shell/shell.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/go/go.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/rust/rust.min.js"></script>
+</body>
+</html>

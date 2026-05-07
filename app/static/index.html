@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Code Explainer</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Developer Learning Tool</p>
+          <h1>AI Code Explainer</h1>
+        </div>
+        <div class="status-pill" id="sourceBadge">Ready</div>
+      </header>
+
+      <section class="workspace" aria-label="Code explainer workspace">
+        <form class="panel editor-panel" id="explainForm">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Input</p>
+              <h2>Paste Code</h2>
+            </div>
+            <select id="sampleSelect" aria-label="Load sample code">
+              <option value="">Samples</option>
+              <option value="pythonBug">Python bug</option>
+              <option value="javascript">JavaScript</option>
+              <option value="html">HTML</option>
+            </select>
+          </div>
+
+          <textarea
+            id="codeInput"
+            spellcheck="false"
+            placeholder="Paste any code here..."
+            aria-label="Code input"
+          ></textarea>
+
+          <div class="controls">
+            <label class="select-field">
+              <span>Language</span>
+              <select id="languageSelect">
+                <option value="auto">Auto</option>
+                <option value="python">Python</option>
+                <option value="javascript">JavaScript</option>
+                <option value="typescript">TypeScript</option>
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="java">Java</option>
+                <option value="c/c++">C/C++</option>
+                <option value="sql">SQL</option>
+              </select>
+            </label>
+
+            <fieldset class="segmented" aria-label="Explanation detail">
+              <label>
+                <input type="radio" name="mode" value="detailed" checked />
+                <span>Detailed</span>
+              </label>
+              <label>
+                <input type="radio" name="mode" value="short" />
+                <span>Short</span>
+              </label>
+            </fieldset>
+
+            <label class="toggle">
+              <input type="checkbox" id="eliToggle" />
+              <span class="switch"></span>
+              <span>Explain Like I am 10</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="primary-button" id="explainButton" type="submit">
+              <span class="button-text">Explain Code</span>
+              <span class="loader" aria-hidden="true"></span>
+            </button>
+            <button class="ghost-button" id="clearButton" type="button">Clear</button>
+          </div>
+        </form>
+
+        <section class="panel output-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Output</p>
+              <h2>Teacher Explanation</h2>
+            </div>
+            <div class="output-actions">
+              <button class="icon-button" id="speakButton" type="button" title="Speak explanation" aria-label="Speak explanation">
+                Voice
+              </button>
+              <button class="icon-button" id="copyButton" type="button" title="Copy explanation" aria-label="Copy explanation">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="language-row">
+            <span id="languageBadge">Language: Auto</span>
+          </div>
+
+          <pre id="outputBox" class="output-box">Your explanation will appear here.</pre>
+          <div class="notes" id="notesBox" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
