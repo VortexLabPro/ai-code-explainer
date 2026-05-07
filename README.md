@@ -1,11 +1,40 @@
-# AI Code Explainer
+# 🚀 AI Code Explainer
 
-A beginner-friendly web app that explains code in simple English/Hinglish, detects common errors, and suggests improvements.
+> Beginner-friendly AI-powered web app that explains code in simple English, detects common errors, and suggests improvements like a coding teacher.
 
-## Folder Structure
+![AI Code Explainer Screenshot](./screenshot.png)
 
-```text
-Pytthon_Things/
+---
+
+# ✨ Features
+
+- 🧠 AI-powered code explanations
+- 💻 Supports multiple programming languages
+- 🔍 Automatic language detection
+- 🧒 "Explain Like I am 10" mode
+- ⚡ Detailed & Short explanation modes
+- 🛠 Beginner-friendly error detection
+- 📢 Voice explanation using browser speech
+- 🌙 Dark responsive UI
+- 📋 Copy output button
+- ⏳ Loading animations
+- 🤖 Gemini API integration
+- 📴 Local fallback explanations without API key
+
+---
+
+# 🖼 Preview
+
+## Main Interface
+
+![Preview](./screenshot.png)
+
+---
+
+# 📂 Project Structure
+
+```bash
+Python_Things/
 ├── ai_code.py
 └── ai_code_explainer/
     ├── .env.example
@@ -26,81 +55,102 @@ Pytthon_Things/
         └── python_bug_sample.txt
 ```
 
-## Features
+---
 
-- Paste code in any language
-- Language auto-detection
-- Simple teacher-style explanation
-- Error detection with clear "what, why, fix"
-- Improvement suggestions
-- Dark responsive UI
-- Copy output button
-- Loading animation
-- Explain Like I am 10 toggle
-- Detailed / Short mode
-- Voice explanation using browser text-to-speech
-- OpenAI-powered explanations when `OPENAI_API_KEY` is available
-- Local fallback explanations when no API key is set
+# 🛠 Tech Stack
 
-## Setup Instructions
+- Python
+- FastAPI
+- HTML
+- CSS
+- JavaScript
+- Gemini API
+- Uvicorn
 
-1. Open a terminal in the project folder.
+---
 
-```powershell
-cd D:\learning\Pytthon_Things
+# ⚙️ Installation
+
+## 1️⃣ Clone Repository
+
+```bash
+git clone https://github.com/VortexLabPro/ai-code-explainer.git
 ```
 
-2. Create a virtual environment.
+---
 
-```powershell
+## 2️⃣ Open Project Folder
+
+```bash
+cd ai-code-explainer
+```
+
+---
+
+## 3️⃣ Create Virtual Environment
+
+```bash
 py -m venv .venv
 ```
 
-3. Activate it.
+---
+
+## 4️⃣ Activate Virtual Environment
+
+### PowerShell
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-4. Install dependencies.
+---
 
-```powershell
-pip install -r ai_code_explainer\requirements.txt
+## 5️⃣ Install Dependencies
+
+```bash
+pip install -r requirements.txt
 ```
 
-5. Optional: enable deeper AI explanations with a local `.env` file.
+---
 
-```powershell
-Copy-Item ai_code_explainer\.env.example ai_code_explainer\.env
-notepad ai_code_explainer\.env
+# 🔑 Gemini Setup (Optional)
+
+Create `.env` file:
+
+```bash
+copy .env.example .env
 ```
 
-Add your key inside `.env`:
+Open `.env` and add:
 
-```text
-OPENAI_API_KEY=your_openai_api_key_here
-OPENAI_MODEL=gpt-4.1-mini
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-2.5-flash
 ```
 
-The `.env` file is ignored by Git. You can also set `OPENAI_API_KEY` directly in your terminal if you prefer. If you skip this step, the app still runs with the local beginner-friendly explainer.
+> If no API key is provided, the app still works using local beginner-friendly explanations.
 
-6. Start the app.
+---
 
-```powershell
+# ▶️ Run The App
+
+```bash
 py ai_code.py
 ```
 
-7. Open the app in your browser.
+Open in browser:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-## API
+---
 
-### POST `/api/explain`
+# 📡 API Endpoint
 
-Request:
+## POST `/api/explain`
+
+### Request
 
 ```json
 {
@@ -111,20 +161,22 @@ Request:
 }
 ```
 
-Response:
+---
+
+### Response
 
 ```json
 {
   "language": "Python",
   "explanation": "1. Summary...",
-  "source": "openai",
+  "source": "gemini",
   "notes": []
 }
 ```
 
-## Sample Test Code
+---
 
-Use this sample to test error detection:
+# 🧪 Sample Test Code
 
 ```python
 name = "Aman"
@@ -134,12 +186,69 @@ if age = 15:
     print "Hello " + name
 ```
 
-Expected explanation:
+---
 
-- The condition uses `=` instead of `==`
-- Python 3 needs `print("text")`
-- The app explains why these errors happen and how to fix them
+# ✅ Expected Explanation
 
-## Notes
+- Uses `=` instead of `==`
+- Python 3 requires `print()`
+- Explains:
+  - What the error is
+  - Why it happens
+  - How to fix it
 
-The local checker catches common beginner mistakes. For deeper language-specific explanations, set `OPENAI_API_KEY` in your terminal or in `ai_code_explainer/.env` before starting the server.
+---
+
+# 🌟 Future Improvements
+
+- File upload support
+- Syntax highlighting
+- Multi-theme support
+- Code execution sandbox
+- Chat-style AI assistant
+- Export explanation as PDF
+
+---
+
+# 📌 Notes
+
+The local checker catches common beginner mistakes.
+
+For deeper AI explanations, add your Gemini API key inside:
+
+```text
+ai_code_explainer/.env
+```
+
+or set it directly in your terminal.
+
+---
+
+# 📄 License
+
+MIT License
+
+---
+
+# 👨‍💻 Developer
+
+Built by:
+
+## VortexLabPro 🚀
+
+GitHub:  
+https://github.com/VortexLabPro
+
+---
+
+# ⭐ Support
+
+If you like this project:
+
+- ⭐ Star the repository
+- 🍴 Fork the project
+- 🧠 Contribute ideas
+
+---
+
+> “Code should feel less scary for beginners.” 💚
